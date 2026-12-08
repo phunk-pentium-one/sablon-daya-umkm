@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  basePrice   Int
+  minOrder    Int      @default(12)
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  orders      Order[]
+  createdAt   DateTime @default(now())
+}
+
+model Portfolio {
+  id         String   @id @default(cuid())
+  title      String
+  clientName String?
+  sablonType String
+  imageUrl   String
+  createdAt  DateTime @default(now())
+}
+
+model PaymentAccount {
+  id            String        @id @default(cuid())
+  method        PaymentMethod
+  providerName  String
+  accountNumber String?
+  accountName   String
+  qrisImageUrl  String?
+  isActive      Boolean       @default(true)
+  orders        Order[]
+}
+
+model Order {
+  id               String         @id @default(cuid())
+  invoiceNumber    String         @unique
+  customerName     String
+  customerPhone    String
+  shippingAddress  String
+  serviceId        String
+  service          Service        @relation(fields: [serviceId], references: [id])
+  shirtMaterial    String
+  shirtColor       String
+  sizeDetails      Json
+  totalQuantity    Int
+  totalPrice       Int
+  designFileUrl    String
+  notes            String?
+  paymentAccountId String
+  paymentAccount   PaymentAccount @relation(fields: [paymentAccountId], references: [id])
+  paymentProofUrl  String?
+  paymentStatus    PaymentStatus  @default(UNPAID)
+  orderStatus      OrderStatus    @default(PENDING)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @default(now()) @updatedAt
+}
+
+enum PaymentMethod {
+  QRIS
+  DANA
+  OVO
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  UNPAID
+  WAITING_VERIFICATION
+  PAID
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  DESIGN_APPROVAL
+  PRINTING
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
