@@ -110,24 +110,24 @@ export default function OrderPage() {
 
   if (createdInvoice) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 p-6 text-slate-100">
-        <div className="max-w-md rounded-3xl border border-emerald-500/40 bg-slate-900 p-8 text-center">
-          <CheckCircle className="mx-auto h-16 w-16 text-emerald-400" />
+      <div className="flex min-h-screen items-center justify-center bg-neutral-950 p-6 text-neutral-100">
+        <div className="max-w-md rounded-3xl border border-red-500/40 bg-neutral-900 p-8 text-center">
+          <CheckCircle className="mx-auto h-16 w-16 text-red-500" />
           <h2 className="mt-4 text-2xl font-bold">Pesanan Berhasil Dibuat!</h2>
-          <p className="mt-2 text-sm text-slate-400">
-            Simpan nomor invoice Anda untuk melacak progres sablon:
+          <p className="mt-2 text-sm text-neutral-400">
+            Simpan nomor invoice Anda untuk melacak progres sablon di PHUNK SABLON:
           </p>
-          <div className="my-4 rounded-xl bg-slate-950 p-4 font-mono text-xl font-bold text-amber-400">
+          <div className="my-4 rounded-xl bg-neutral-950 p-4 font-mono text-xl font-bold text-red-500">
             {createdInvoice}
           </div>
           <div className="flex flex-col gap-3">
             <Link
               href="/track"
-              className="rounded-xl bg-amber-500 py-3 font-bold text-slate-950"
+              className="rounded-xl bg-red-600 py-3 font-bold text-white hover:bg-red-500"
             >
               Cek Status Pesanan
             </Link>
-            <Link href="/" className="text-sm text-slate-400 hover:text-white">
+            <Link href="/" className="text-sm text-neutral-400 hover:text-white">
               Kembali ke Beranda
             </Link>
           </div>
@@ -137,36 +137,36 @@ export default function OrderPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 px-6 py-10 text-slate-100">
+    <div className="min-h-screen bg-neutral-950 px-6 py-10 text-neutral-100">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
-          className="mb-6 inline-flex items-center gap-2 text-sm text-slate-400 hover:text-amber-400"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-red-400"
         >
           <ArrowLeft className="h-4 w-4" /> Kembali ke Beranda
         </Link>
-        <h1 className="text-3xl font-bold">Form Pemesanan Sablon</h1>
-        <p className="mt-1 text-slate-400">
+        <h1 className="text-3xl font-bold">Form Pemesanan — <span className="text-red-500">PHUNK SABLON</span></h1>
+        <p className="mt-1 text-neutral-400">
           Lengkapi spesifikasi kaos, unggah desain, dan pilih metode pembayaran.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-            <h2 className="text-lg font-bold text-amber-400">1. Data Pemesan</h2>
+          <div className="space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+            <h2 className="text-lg font-bold text-red-500">1. Data Pemesan</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <input
                 required
                 placeholder="Nama Lengkap"
                 value={form.customerName}
                 onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+                className="rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm focus:border-red-500 focus:outline-none"
               />
               <input
                 required
                 placeholder="Nomor WhatsApp (cth: 08123456789)"
                 value={form.customerPhone}
                 onChange={(e) => setForm({ ...form, customerPhone: e.target.value })}
-                className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+                className="rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm focus:border-red-500 focus:outline-none"
               />
             </div>
             <textarea
@@ -175,19 +175,19 @@ export default function OrderPage() {
               placeholder="Alamat Lengkap Pengiriman"
               value={form.shippingAddress}
               onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+              className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm focus:border-red-500 focus:outline-none"
             />
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-            <h2 className="text-lg font-bold text-amber-400">2. Spesifikasi Kaos & Desain</h2>
+          <div className="space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+            <h2 className="text-lg font-bold text-red-500">2. Spesifikasi Kaos & Desain</h2>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs text-slate-400">Jenis Sablon</label>
+                <label className="mb-1 block text-xs text-neutral-400">Jenis Sablon</label>
                 <select
                   value={form.serviceId}
                   onChange={(e) => setForm({ ...form, serviceId: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+                  className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm"
                 >
                   {services.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -197,38 +197,38 @@ export default function OrderPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-slate-400">Bahan Kaos</label>
+                <label className="mb-1 block text-xs text-neutral-400">Bahan Kaos</label>
                 <select
                   value={form.shirtMaterial}
                   onChange={(e) => setForm({ ...form, shirtMaterial: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+                  className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm"
                 >
                   <option value="Cotton Combed 30s">Cotton Combed 30s</option>
                   <option value="Cotton Combed 24s">Cotton Combed 24s (+7rb/pcs)</option>
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-slate-400">Warna Kaos</label>
+                <label className="mb-1 block text-xs text-neutral-400">Warna Kaos</label>
                 <input
                   required
                   value={form.shirtColor}
                   onChange={(e) => setForm({ ...form, shirtColor: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+                  className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 block text-xs text-slate-400">
+              <label className="mb-2 block text-xs text-neutral-400">
                 Rincian Ukuran (Total: {totalQuantity} pcs)
               </label>
               <div className="grid grid-cols-5 gap-2">
                 {(["S", "M", "L", "XL", "XXL"] as const).map((sz) => (
                   <div
                     key={sz}
-                    className="rounded-xl border border-slate-800 bg-slate-950 p-2 text-center"
+                    className="rounded-xl border border-neutral-800 bg-neutral-950 p-2 text-center"
                   >
-                    <span className="block text-xs font-bold text-amber-400">{sz}</span>
+                    <span className="block text-xs font-bold text-red-500">{sz}</span>
                     <input
                       type="number"
                       min={0}
@@ -244,14 +244,14 @@ export default function OrderPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs text-slate-400">
+              <label className="mb-1 block text-xs text-neutral-400">
                 Upload File Desain (PNG/PDF/AI/CDR/JPG)
               </label>
               <input
                 type="file"
                 required
                 onChange={(e) => setDesignFile(e.target.files?.[0] || null)}
-                className="w-full rounded-xl border border-dashed border-slate-700 bg-slate-950 p-3 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-amber-500 file:px-3 file:py-1 file:text-xs file:font-bold file:text-slate-950"
+                className="w-full rounded-xl border border-dashed border-neutral-700 bg-neutral-950 p-3 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-red-600 file:px-3 file:py-1 file:text-xs file:font-bold file:text-white"
               />
             </div>
 
@@ -259,14 +259,14 @@ export default function OrderPage() {
               placeholder="Catatan posisi sablon (cth: Logo dada kiri 8cm, punggung A3)"
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+              className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm"
             />
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <div className="space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-amber-400">3. Metode Pembayaran</h2>
-              <span className="text-xl font-extrabold text-white">
+              <h2 className="text-lg font-bold text-red-500">3. Metode Pembayaran</h2>
+              <span className="text-lg font-extrabold text-red-400">
                 Total: Rp {totalPrice.toLocaleString("id-ID")}
               </span>
             </div>
@@ -274,7 +274,7 @@ export default function OrderPage() {
             <select
               value={form.paymentAccountId}
               onChange={(e) => setForm({ ...form, paymentAccountId: e.target.value })}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+              className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm"
             >
               {payments.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -284,31 +284,35 @@ export default function OrderPage() {
             </select>
 
             {selectedPayment && (
-              <div className="rounded-xl border border-amber-500/30 bg-slate-950 p-4 text-sm">
-                <p className="font-semibold text-amber-400">{selectedPayment.providerName}</p>
+              <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-sm">
+                <p className="font-bold text-red-500">{selectedPayment.providerName}</p>
                 {selectedPayment.accountNumber && (
-                  <p className="mt-1 font-mono text-lg font-bold">{selectedPayment.accountNumber}</p>
+                  <p className="mt-1 font-mono text-lg font-bold">
+                    {selectedPayment.accountNumber}
+                  </p>
                 )}
-                <p className="text-slate-400">Atas Nama: {selectedPayment.accountName}</p>
+                <p className="text-xs text-neutral-400">
+                  Atas Nama: {selectedPayment.accountName}
+                </p>
                 {selectedPayment.method === "QRIS" && selectedPayment.qrisImageUrl && (
                   <img
                     src={selectedPayment.qrisImageUrl}
                     alt="QRIS Pembayaran"
-                    className="mt-3 h-48 w-48 rounded-lg border border-slate-800 bg-white object-contain p-2"
+                    className="mt-3 max-h-56 rounded-lg border border-neutral-800"
                   />
                 )}
               </div>
             )}
 
             <div>
-              <label className="mb-1 block text-xs text-slate-400">
+              <label className="mb-1 block text-xs text-neutral-400">
                 Upload Bukti Transfer / QRIS (Opsional, bisa menyusul di menu Lacak Pesanan)
               </label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={(e) => setProofFile(e.target.files?.[0] || null)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm"
+                className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-3 text-sm"
               />
             </div>
           </div>
@@ -316,7 +320,7 @@ export default function OrderPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-amber-500 py-4 text-lg font-extrabold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
+            className="w-full rounded-xl bg-red-600 py-4 text-base font-bold text-white shadow-lg shadow-red-600/20 hover:bg-red-500 disabled:opacity-50"
           >
             {loading ? "Memproses Pesanan..." : "Kirim Pesanan Sekarang"}
           </button>
