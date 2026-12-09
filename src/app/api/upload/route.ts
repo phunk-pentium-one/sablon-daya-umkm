@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
-import { writeFile } from "fs/promises";
-import path from "path";
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
 
 export async function POST(request: Request) {
   try {
@@ -13,16 +17,23 @@ export async function POST(request: Request) {
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
+    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = `sablon/${Date.now()}-${cleanName}`;
 
-    // Buat nama file unik agar tidak tertimpa
-    const cleanName = file.name.replace(/[^a-zA-Z0-9.]/g, "_");
-    const fileName = `${Date.now()}-${cleanName}`;
-    const uploadPath = path.join(process.cwd(), "public/uploads", fileName);
+    const { error: uploadError } = await supabase.storage
+      .from("uploads")
+      .upload(filePath, buffer, {
+        contentType: file.type || "application/octet-stream",
+        upsert: false,
+      });
 
-    await writeFile(uploadPath, buffer);
+    if (uploadError) {
+      return NextResponse.json({ error: uploadError.message }, { status: 500 });
+    }
 
-    return NextResponse.json({ url: `/uploads/${fileName}` });
-  } catch (error) {
+    const { data } = supabase.storage.from("uploads").getPublicUrl(filePath);
+    return NextResponse.json({ url: data.publicUrl });
+  } catch {
     return NextResponse.json({ error: "Gagal mengunggah file" }, { status: 500 });
   }
 }
