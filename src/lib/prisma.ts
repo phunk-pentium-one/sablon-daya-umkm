@@ -2,22 +2,18 @@ import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
-function createPrismaClient() {
-  return new PrismaClient({
-    log: ["error"],
-    ...(process.env.DATABASE_URL
-      ? {
-          datasources: {
-            db: {
-              url: process.env.DATABASE_URL,
-            },
-          },
-        }
-      : {}),
-  });
-}
+const url =
+  process.env.DATABASE_URL ||
+  "postgresql://postgres:postgres@localhost:5432/postgres?schema=public";
 
-export const prisma = globalForPrisma.prisma || createPrismaClient();
+export const prisma =
+  globalForPrisma.prisma ||
+  new PrismaClient({
+    log: ["error"],
+    datasources: {
+      db: { url },
+    },
+  });
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
